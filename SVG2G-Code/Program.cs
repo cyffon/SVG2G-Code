@@ -190,6 +190,8 @@ foreach (XElement elem in elms)
                                     coordinateList.Add(p);
                                     Console.WriteLine("ベジェ曲線B(" + t + ")の座標: " + p);
                                 }
+
+                                lastP_0 = coordinateList[^1]; // ベジェ曲線の最終点の座標が次の始点になるので、lastP_0を更新する
                                 break;
                             default:
                                 RecordError("例外です。3次ベジェ曲線の座標処理中に、想定外のreadCountが検出されました: " + readCount);
@@ -232,4 +234,9 @@ void RecordError(string msg)
 {
     errList.Add(msg);
     Console.Error.WriteLine(msg);
+}
+
+void ConvertToGCode(List<Vector2> Coordinates, float scale)
+{
+
 }
