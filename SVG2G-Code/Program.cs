@@ -1,4 +1,5 @@
-﻿using System.Xml.Linq;
+﻿using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 // 引数チェック
 if (args.Length < 1)
@@ -29,10 +30,15 @@ Console.WriteLine("============================区切り線=====================
 
 foreach (XElement elem in elms)
 {
-    Console.WriteLine(elem.Attribute("d")?.Value);
+    var elm_attribute = elem.Attribute("d")?.Value;
+
+    MatchCollection attributes_splited = Regex.Matches(elm_attribute, "[MLC]|[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?");
+
+   foreach (Match m in attributes_splited)
+    {
+        Console.WriteLine(m.Value);
+    }
 }
-
-
 
 
 return 0;
