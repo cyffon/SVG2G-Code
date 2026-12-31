@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "SVG2G-Code": {
+      "commandName": "Project",
+      "commandLineArgs": "\"C:\\Users\\bunbun\\Desktop\\3dprinter-auto-homework\\レイヤー 1.svg\""
+    }
+  }
+}
